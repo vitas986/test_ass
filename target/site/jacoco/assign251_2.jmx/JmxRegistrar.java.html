@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JmxRegistrar.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">assign251_2</a> &gt; <a href="index.source.html" class="el_package">assign251_2.jmx</a> &gt; <span class="el_source">JmxRegistrar.java</span></div><h1>JmxRegistrar.java</h1><pre class="source lang-java linenums">package assign251_2.jmx;
+
+import assign251_2.MemAppender;
+
+import javax.management.*;
+import java.lang.management.ManagementFactory;
+
+<span class="nc" id="L8">public class JmxRegistrar {</span>
+
+    public static void registerMemAppender(MemAppender appender) {
+        try {
+<span class="nc" id="L12">            MBeanServer server = ManagementFactory.getPlatformMBeanServer();</span>
+
+<span class="nc" id="L14">            ObjectName name = new ObjectName(</span>
+                    &quot;assign251_2.jmx:type=MemAppender,name=MemAppenderMonitor&quot;
+            );
+
+<span class="nc" id="L18">            MemAppenderMonitor monitor = new MemAppenderMonitor(appender);</span>
+
+<span class="nc bnc" id="L20" title="All 2 branches missed.">            if (!server.isRegistered(name)) {</span>
+<span class="nc" id="L21">                server.registerMBean(monitor, name);</span>
+<span class="nc" id="L22">                System.out.println(&quot;MemAppender JMX registered: &quot; + name);</span>
+            }
+
+<span class="nc" id="L25">        } catch (Exception e) {</span>
+<span class="nc" id="L26">            e.printStackTrace();</span>
+<span class="nc" id="L27">        }</span>
+<span class="nc" id="L28">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

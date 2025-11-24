@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VelocityLayout.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">assign251_2</a> &gt; <a href="index.source.html" class="el_package">assign251_2</a> &gt; <span class="el_source">VelocityLayout.java</span></div><h1>VelocityLayout.java</h1><pre class="source lang-java linenums">package assign251_2;
+
+import org.apache.log4j.Layout;
+import org.apache.log4j.spi.LoggingEvent;
+import org.apache.velocity.VelocityContext;
+import org.apache.velocity.app.VelocityEngine;
+
+import java.io.StringWriter;
+import java.util.Properties;
+
+/**
+ * Velocity-based layout similar to PatternLayout.
+ */
+public class VelocityLayout extends Layout {
+
+    private String pattern;
+    private final VelocityEngine engine;
+
+<span class="fc" id="L19">    public VelocityLayout(String pattern) {</span>
+<span class="fc" id="L20">        this.pattern = pattern;</span>
+<span class="fc" id="L21">        this.engine = createEngine();</span>
+<span class="fc" id="L22">    }</span>
+
+    public VelocityLayout() {
+<span class="fc" id="L25">        this(&quot;$p $c $d - $m$n&quot;); // default</span>
+<span class="fc" id="L26">        this.engine.init();</span>
+<span class="fc" id="L27">    }</span>
+
+    private VelocityEngine createEngine() {
+<span class="fc" id="L30">        Properties props = new Properties();</span>
+<span class="fc" id="L31">        props.put(&quot;resource.loader&quot;, &quot;string&quot;);</span>
+<span class="fc" id="L32">        props.put(&quot;string.resource.loader.class&quot;,</span>
+                &quot;org.apache.velocity.runtime.resource.loader.StringResourceLoader&quot;);
+<span class="fc" id="L34">        VelocityEngine ve = new VelocityEngine();</span>
+<span class="fc" id="L35">        ve.init(props);</span>
+<span class="fc" id="L36">        return ve;</span>
+    }
+
+    public void setPattern(String pattern) {
+<span class="fc" id="L40">        this.pattern = pattern;</span>
+<span class="fc" id="L41">    }</span>
+
+    @Override
+    public String format(LoggingEvent event) {
+<span class="fc" id="L45">        VelocityContext ctx = new VelocityContext();</span>
+
+<span class="fc" id="L47">        ctx.put(&quot;m&quot;, event.getRenderedMessage());</span>
+<span class="fc" id="L48">        ctx.put(&quot;p&quot;, event.getLevel().toString());</span>
+<span class="fc" id="L49">        ctx.put(&quot;c&quot;, event.getLoggerName());</span>
+<span class="fc" id="L50">        ctx.put(&quot;t&quot;, event.getThreadName());</span>
+<span class="fc" id="L51">        ctx.put(&quot;d&quot;, event.getTimeStamp() + &quot;&quot;);   // default toString</span>
+<span class="fc" id="L52">        ctx.put(&quot;n&quot;, System.lineSeparator());</span>
+
+<span class="fc" id="L54">        StringWriter writer = new StringWriter();</span>
+<span class="fc" id="L55">        engine.evaluate(ctx, writer, &quot;log&quot;, pattern);</span>
+
+<span class="fc" id="L57">        return writer.toString();</span>
+    }
+
+    @Override
+    public boolean ignoresThrowable() {
+<span class="nc" id="L62">        return true;</span>
+    }
+
+    @Override
+    public void activateOptions() {
+<span class="nc" id="L67">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
